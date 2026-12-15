@@ -113,8 +113,27 @@ def create_puzzle():
     puzzle = poke_holes(solution, 20)
     return puzzle
 
-def pretty_print(grid):
-    for row in grid:
-        print(row)
+def pretty_print(board):
+    print("    1 2 3   4 5 6   7 8 9")
+    print("  ╔═══════╦═══════╦═══════╗")
 
-print(create_puzzle())
+    for r in range(9):
+        if r % 3 == 0 and r != 0:
+            print("  ╠═══════╬═══════╬═══════╣")
+
+        row_label = chr(ord('A') + r)
+        row_str = [f"{row_label} ║"]
+
+        for c in range(9):
+            if c % 3 == 0 and c != 0:
+                row_str.append("║")
+            val = str(board[r][c])
+            row_str.append("·" if val in ("0", ".") else val)
+
+        row_str.append("║")
+        print(" ".join(row_str))
+
+    print("  ╚═══════╩═══════╩═══════╝")
+
+
+pretty_print(create_puzzle())
