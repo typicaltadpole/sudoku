@@ -1,5 +1,11 @@
 import random
 
+CELLS_TO_DELETE = {
+    'easy': 35,
+    'medium': 40,
+    'hard': 45,
+}
+
 def is_valid(grid, i, j, num):
     # If num already exists in row, return False
     for col in range(9):
@@ -106,11 +112,12 @@ def poke_holes(grid, count):
     
     return puzzle
 
-def create_puzzle():
+def create_puzzle(level):
     solution = [[0 for _ in range(9)] for _ in range(9)]
     fill_solution(solution, 0, should_shuffle=True)
 
-    puzzle = poke_holes(solution, 20)
+    cells_to_delete = CELLS_TO_DELETE[level] 
+    puzzle = poke_holes(solution, cells_to_delete)
     return puzzle
 
 def pretty_print(board):
@@ -136,4 +143,4 @@ def pretty_print(board):
     print("  ╚═══════╩═══════╩═══════╝")
 
 
-pretty_print(create_puzzle())
+pretty_print(create_puzzle("hard"))
