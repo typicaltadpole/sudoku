@@ -5,6 +5,7 @@ CELLS_TO_DELETE = {
     'medium': 40,
     'hard': 45,
 }
+LEVELS = CELLS_TO_DELETE.keys() 
 
 def is_valid(grid, i, j, num):
     # If num already exists in row, return False
@@ -118,7 +119,7 @@ def create_puzzle(level):
 
     cells_to_delete = CELLS_TO_DELETE[level] 
     puzzle = poke_holes(solution, cells_to_delete)
-    return puzzle
+    return puzzle, solution
 
 def pretty_print(board):
     print("    1 2 3   4 5 6   7 8 9")
@@ -142,5 +143,65 @@ def pretty_print(board):
 
     print("  ╚═══════╩═══════╩═══════╝")
 
+def is_valid_answer(user_input):
+    tokens = user_input.strip().split(" ")
+    if len(tokens) != 2:
+        return False
 
-pretty_print(create_puzzle("hard"))
+    coordinate, num = tokens
+    if len(coordinate) != 2:
+        return False
+    if num not in map(lambda x: str(x), range(1, 10)):
+        return False
+
+    x, y = list(coordinate)
+    if x.lower() not in [chr(ord('a') + offset) for offset in range(9)]:
+        return False
+    if y not in map(lambda x: str(x), range(1, 10)):
+        return False
+
+    return True
+
+def parse_tokens(user_input):
+    tokens = user_input.strip().split(" ")
+    coordinate, num = tokens
+    x, y = list(coordinate)
+    r, c = ord(x.lower()) - ord('a'), int(y) - 1
+
+    return r, c, int(num)
+
+def play():
+    level = input("Welcome to Sudoku! Please enter your desired challenge level: [easy, medium, hard] ").strip().lower()
+    while level not in LEVELS:
+        level = input("You have entered an invalid level. Please try again: [easy, medium, hard] ").strip().lower()
+
+    puzzle, solution = create_puzzle(level)
+    filled = 81 - sum(row.count(0) for row in puzzle)
+
+    print(f"Game starting... Level: {level.upper()}\n")
+
+    while filled < 81:
+        pretty_print(puzzle)
+        s = input("Enter an answer in \"A7 3\" format: ")
+        while not is_valid_answer(s):
+            s = input("Enter an answer in \"A7 3\" format: ")
+
+        x, y, num = parse_tokens(s)
+        if puzzle[x][y] != 0:
+            print("That cell is already filled in. Try another one!")
+        elif solution[x][y] != num:
+            print("Wrong answer, please try again!")
+        else:
+            puzzle[x][y] = num
+            filled += 1
+        print()
+
+    pretty_print(puzzle)
+
+    if filled < 81:
+        print("Game over! Better luck next time!")
+    else:
+        print("Congratulations! You have beat the game!")
+
+if __name__ == "__main__":
+    play()
