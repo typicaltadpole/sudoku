@@ -121,7 +121,8 @@ def create_puzzle(level):
     puzzle = poke_holes(solution, cells_to_delete)
     return puzzle, solution
 
-def pretty_print(board):
+def pretty_print(board, lives):
+    print("Lives left: " + "\u2665" * lives + "\u2661" * (3 - lives) + "\n")
     print("    1 2 3   4 5 6   7 8 9")
     print("  ╔═══════╦═══════╦═══════╗")
 
@@ -175,13 +176,14 @@ def play():
     while level not in LEVELS:
         level = input("You have entered an invalid level. Please try again: [easy, medium, hard] ").strip().lower()
 
+    lives = 3
     puzzle, solution = create_puzzle(level)
     filled = 81 - sum(row.count(0) for row in puzzle)
 
     print(f"Game starting... Level: {level.upper()}\n")
 
-    while filled < 81:
-        pretty_print(puzzle)
+    while filled < 81 and lives > 0:
+        pretty_print(puzzle, lives)
         s = input("Enter an answer in \"A7 3\" format: ")
         while not is_valid_answer(s):
             s = input("Enter an answer in \"A7 3\" format: ")
@@ -191,14 +193,16 @@ def play():
             print("That cell is already filled in. Try another one!")
         elif solution[x][y] != num:
             print("Wrong answer, please try again!")
+            lives -= 1
+            print("You have lost 1 life! -\u2665")
         else:
             puzzle[x][y] = num
             filled += 1
         print()
-
-    pretty_print(puzzle)
-
-    if filled < 81:
+        
+    pretty_print(puzzle, lives)
+    
+    if lives == 0:
         print("Game over! Better luck next time!")
     else:
         print("Congratulations! You have beat the game!")
