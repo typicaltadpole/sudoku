@@ -145,6 +145,9 @@ def pretty_print(board, lives):
     print("  ╚═══════╩═══════╩═══════╝")
 
 def is_valid_answer(user_input):
+    if user_input.strip().lower() in ["q", "quit"]:
+        return True
+    
     tokens = user_input.strip().split(" ")
     if len(tokens) != 2:
         return False
@@ -187,6 +190,10 @@ def play():
         s = input("Enter an answer in \"A7 3\" format: ")
         while not is_valid_answer(s):
             s = input("Enter an answer in \"A7 3\" format: ")
+            
+        if s in ["q", "quit"]:
+            print("Thanks for playing! Quitting game... ")
+            return
 
         x, y, num = parse_tokens(s)
         if puzzle[x][y] != 0:
