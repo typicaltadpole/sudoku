@@ -1,4 +1,5 @@
 import random
+import time
 
 CELLS_TO_DELETE = {
     'easy': 35,
@@ -184,6 +185,7 @@ def play():
     filled = 81 - sum(row.count(0) for row in puzzle)
 
     print(f"Game starting... Level: {level.upper()}\n")
+    start_time = time.perf_counter()
 
     while filled < 81 and lives > 0:
         pretty_print(puzzle, lives)
@@ -213,6 +215,7 @@ def play():
         print("Game over! Better luck next time!")
     else:
         print("Congratulations! You have beat the game!")
+        print(f"Time taken: {time.perf_counter() - start_time:.2f}s")
 
 if __name__ == "__main__":
     play()
